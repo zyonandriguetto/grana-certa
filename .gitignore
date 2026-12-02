@@ -5,3 +5,6 @@ target/
 .DS_Store
 *.log
 .env
+
+# arquivos com senha do banco (use .env, que já é ignorado)
+env

@@ -1,0 +1,6 @@
+{
+  "appId": "br.com.granacerta.app",
+  "appName": "GranaCerta",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#14112b" }
+}

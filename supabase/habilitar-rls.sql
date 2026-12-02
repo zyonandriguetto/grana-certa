@@ -1,3 +1,6 @@
+-- ATENÇÃO: este script tira TODO o acesso da chave pública (anon). Se for usar o jogo de celular,
+-- rode depois o app-celular/supabase/acesso-app.sql, que devolve só o acesso que o app precisa.
+
 -- GranaCerta: rode UMA vez no SQL Editor do Supabase, depois da primeira execução
 -- da aplicação (é quando o Hibernate cria as tabelas).
 --

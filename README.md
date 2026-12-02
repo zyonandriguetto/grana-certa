@@ -115,6 +115,25 @@ Recursos da tela:
 - **Não há login.** Quem acessa o site consegue alterar e excluir qualquer dado. Está adequado para demonstração e uso local; antes de publicar na internet, adicione autenticação (por exemplo, Spring Security) ou restrinja o acesso.
 - Se o site for hospedado **fora** do Spring Boot (Vercel, Netlify, GitHub Pages), será preciso liberar CORS na API (por exemplo, com `WebMvcConfigurer#addCorsMappings` para `/api/**`) e apontar as chamadas `fetch` para a URL do backend.
 
+## Jogo para celular (APK)
+
+A pasta [`app-celular/`](app-celular) transforma o GranaCerta em um jogo Android. Ele fala **direto com o Supabase** (biblioteca `supabase-js`, chave publicável) e usa **as mesmas tabelas** da API: o que o jogador faz no celular aparece no Supabase e no site, e o contrário também.
+
+| Aba | O que faz | Tabela gravada |
+|---|---|---|
+| **Trilha** | As lições viram fases; a próxima libera com 60% de acertos; 1 a 3 estrelas | `tentativas` |
+| **Quiz** | Uma pergunta por vez, correção na hora com explicação, combo de acertos; 10 pts por acerto + 20 se gabaritar (igual à API) | `tentativas` |
+| **Grana** | Saldo do mês, score de saúde financeira, regra 50-30-20, lançar e apagar movimentações | `transacoes` |
+| **Metas** | Progresso, valor mensal sugerido, depositar, criar e apagar | `metas`, `transacoes` |
+| **Ranking** | Pódio e classificação por pontos | (só leitura) |
+| **Mais** | Simuladores (juros compostos, rotativo, à vista x parcelado), editar e trocar de jogador | `usuarios` |
+
+**Instalar:** baixe [`app-celular/apk/GranaCerta.apk`](app-celular/apk/GranaCerta.apk) no celular (Android 8 ou mais novo), abra o arquivo e permita "instalar apps desconhecidos".
+
+**Permissões no Supabase:** o app usa a chave publicável, então precisa que o RLS libere o acesso dele. Rode [`app-celular/supabase/acesso-app.sql`](app-celular/supabase/acesso-app.sql) **depois** do `supabase/habilitar-rls.sql`: o app passa a **ler** todas as tabelas e a **gravar só** em `usuarios`, `transacoes`, `metas` e `tentativas`. Lições, perguntas e categorias continuam sendo editadas só pela API/site.
+
+Como gerar o APK de novo: veja [`app-celular/README.md`](app-celular/README.md).
+
 ## Rotas da API
 
 Todas as entidades seguem o mesmo padrão REST:
